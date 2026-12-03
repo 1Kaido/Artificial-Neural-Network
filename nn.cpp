@@ -2,9 +2,10 @@
 using namespace std;
 #include <vector>
 #include <random>
-#include <variant>
+#include <tuple>
 #include <string>
 #include <map>
+#include <stdexcept>
 
 double randn(){
 	//double randn_ =  ((double)(rand() % 100000000) + 1) / 100000001;
@@ -13,39 +14,61 @@ double randn(){
     return dist(gen);
 }
 
+//vector<vector<double>> 
 
-vector<vector<double>> init(int input_neurons,int neurons){
-	vector<double> weights;
-    vector<double> bias;
+void init(int input_neurons,int neurons){
+	vector<vector<double>> weights(neurons,vector<double>(input_neurons,0.0));
+    vector<double> bias(neurons,0);
     //vector<int> bias(0, neurons);
-    for(int i=0;i<input_neurons*neurons;i++){
-	    double w = randn();
-        double b = randn();
-        weights.push_back(w);
-        bias.push_back(b);
+    for(int i=0;i<neurons;i++){
+    	//vector <vector<double>> raw_weights;
+    	for(int j=0;j<neurons;j++){		
+    		weights[i][j] = randn();
+    	}
+    	bias[i] = randn();
     }
+    
+    for(int i=0;i<neurons;i++){
+    	for(int j=0;j<input_neurons;j++){
+    		cout << weights[i][j]<<",";
+    	}
+    	cout << " " << endl;
+    }
+    /*
     vector<vector<double>> w_b = {
 	        weights, bias
-    };
-    return w_b;
+    };*/
+    //return w_b;
 }
 
-double dotProduct(const vector<double>& v1,const <vector<double>& v2){
+double dotProduct(const vector<double>& v1 ,const vector<double>& v2){
 	double result = 0;
-	for(int i=0;i<v1.size(),i++){
-		result += v1[1]*v2;
+	for(size_t i=0;i<v1.size();i++){
+		result += v1[i]*v2[i];
 	}
 	return result;
 
 }
 
-vector <vector<double>> build_hidden_layers(vector<variant<int,int,string>> layer_arc){
-	unordered_map<int,unordered_map<string, vector<vector<double>> >> hidden_layer;
+struct Layers{
+	vector <vector<double>> weights;
+	vector <vector<double>> bias;
+	vector <vector<double>> activation;
+	vector <vector<double>> previous;
+};
 
-	return 
+//vector<vector<double>> 
+
+void build_hidden_layers(vector<tuple<int, int, string>> net_arc){
+	map<int, Layers> net;
+	for (auto [layer, neurons, activation] : net_arc) {
+	    
+	}
+	
 }
+
 int main(){
-	vector <vector<int>> X = {
+	vector <vector<double>> X = {
 	    {1,0,5,7,8},
         {2,3,7,9,0},
         {4,5,8,5,9},
@@ -53,13 +76,16 @@ int main(){
         {9,6,7,3,0},
         {7,9,0,1,1}
     };
-
+	vector<double> bi = {1,4,7};
+	//double v = dotProduct(X[0],bi);
 	
-    vector<variant<int,int,string>> net_arc = {
-	
-		{1,4,"relu"}//no of layer,neurons,activation
-    }
-
+    vector<tuple<int, int, string>> net_arc = {
+    	    {1, 4, "relu"},
+    	    {2, 8, "sigmoid"},
+    		{3, 2, "softmax"}
+    	};
     
+	build_hidden_layers(net_arc);
+    init(2,3);
     return 0;
 }
