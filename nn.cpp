@@ -7,6 +7,8 @@ using namespace std;
 #include <map>
 #include <stdexcept>
 #include <utility> // for structure blinding(reture data in pairs)
+//#include "matrix.h"
+double dotProduct(const vector<double>& v1 ,const vector<double>& v2);
 
 double randn(){
 	//double randn_ =  ((double)(rand() % 100000000) + 1) / 100000001;
@@ -23,6 +25,7 @@ void print(int input_neurons,int neurons,vector<vector<double>> weights){
     	cout << " " << endl;
 	}
 }
+
 template <typename T>
 vector<int> shape(vector<vector<T>> X){
 	int rows = X.size();
@@ -48,11 +51,13 @@ pair<vector<vector<double>>, vector<double>> init(int input_neurons,int neurons)
 //vector <vector<double>> 
 
 vector<vector<double>> transpose(vector<vector<double>> X){
+
+	vector<int> x_shape = shape(X);
 	vector<vector<double>> transpose(x_shape[1],vector<double>(x_shape[0],0.0));
 	vector<int> t_shape = shape(transpose);
 
 	//cout<<endl;
-	//print(t_shape[1],t_shape[0],transpose);
+	//print(x_shape[1],x_shape[0],X);
 	//cout<< "trasnpose shape: "<<t_shape[0]<<","<<t_shape[1]<<endl;
 	for(int rows=0;rows<t_shape[1];rows++){
 			//transpose[0][rows] = X[rows][0];
@@ -60,11 +65,48 @@ vector<vector<double>> transpose(vector<vector<double>> X){
 			transpose[cols][rows] = X[rows][cols];
 		}
 	}
-	//cout<<endl;
-	//print(t_shape[1],t_shape[0],transpose);
+	cout<<endl;
+	print(t_shape[1],t_shape[0],transpose);
 	return transpose;
 }
 
+void dotProductMatrix(vector<vector<double>> m1 ,vector<vector<double>> m2){
+	vector<int> m1_shape = shape(m1);
+	vector<int> m2_shape = shape(m2);
+	vector<vector<double>> productMatrix(m1_shape[0],vector<double>(m2_shape[1],0.0));
+
+
+	//for(int k=0;k<m1_shape[0];k++){
+	
+		vector<double> raw_v1;
+		vector<double> raw_v2;
+		//rows by row 
+		for(int i=0;i<m1_shape[0];i++){
+			cout << "Row " << i << ": ";
+			for(int j=0;j<m1_shape[1];j++){
+				cout<<m1[i][j]<<" ";
+				//raw_v1[i][j] = m1[i][j];
+			}
+			cout <<endl;
+		}
+
+		//cols by cols
+		
+		for(int j=0;j<m2_shape[1];j++){
+			cout << "col" << j << ": ";
+			for(int i=0;i<m2_shape[0];i++){
+				cout<<m2[i][j]<<" ";
+			//	raw_v2[j][i] = m2[j][i];
+			}
+			cout<<endl;
+		}
+
+		//now its time to dot them 
+		
+	//}
+	vector<int> d_shape = shape(productMatrix);
+	print(d_shape[1],d_shape[0],productMatrix);
+}
 
 void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){
 
@@ -75,12 +117,20 @@ void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vecto
 	//cout<< "bias shape: "<<b_shape[0]<<","<<b_shape[1]<<endl;
 	cout<< "X shape: "<<x_shape[0]<<","<<x_shape[1]<<endl;
 	//transpose of W 
-	vector<vector<double>> weights_tranpose = transpose(W);
+	vector<vector<double>> weights_transpose = transpose(W);
 	
+	//print()
 	//dot product
-	
-}
 
+	vector<int> t_weights_shape = shape(weights_transpose);
+	cout<<endl;
+	cout<<endl;
+	print(t_weights_shape[1],t_weights_shape[0],weights_transpose);
+	cout<< "transpose weights shape: "<<t_weights_shape[0]<<","<<t_weights_shape[1]<<endl;
+	cout<<endl;
+	cout<<endl;
+	dotProductMatrix(X,weights_transpose);
+}
 
 double dotProduct(const vector<double>& v1 ,const vector<double>& v2){
 	double result = 0;
@@ -89,6 +139,7 @@ double dotProduct(const vector<double>& v1 ,const vector<double>& v2){
 	}
 	return result;
 }
+
 
 struct Layers{
 	vector <vector<double>> weights;
@@ -118,20 +169,19 @@ void build_hidden_layers(vector<tuple<int, int, string>> net_arc, vector<vector<
 }
 
 int main(){
+	
 	vector <vector<double>> X = {
-	    {1,0,5,7,8},
-        {2,3,7,9,0},
-        {4,5,8,5,9},
-        {6,9,0,8,7},
-        {9,6,7,3,0},
-        {7,9,0,1,1}
+	    {1,0,5},
+        {2,3,7},
+        
     };
+    
 	vector<double> bi = {1,4,7};
 	//double v = dotProduct(X[0],bi);
 	
     vector<tuple<int, int, string>> net_arc = {
-    	    {1, 4, "relu"},
-    	    {2, 8, "sigmoid"},
+    	    {1, 2, "relu"},
+    	    {2, 4, "sigmoid"},
     		{3, 2, "softmax"}
     	};
     
