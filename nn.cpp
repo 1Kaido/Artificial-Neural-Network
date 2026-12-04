@@ -6,6 +6,7 @@ using namespace std;
 #include <string>
 #include <map>
 #include <stdexcept>
+#include <utility> // for structure blinding(reture data in pairs)
 
 double randn(){
 	//double randn_ =  ((double)(rand() % 100000000) + 1) / 100000001;
@@ -14,32 +15,72 @@ double randn(){
     return dist(gen);
 }
 
-//vector<vector<double>> 
+void print(int input_neurons,int neurons,vector<vector<double>> weights){
+	for(int i=0;i<neurons;i++){
+		for(int j=0;j<input_neurons;j++){
+	    	cout << weights[i][j]<<",";
+    	}
+    	cout << " " << endl;
+	}
+}
+template <typename T>
+vector<int> shape(vector<vector<T>> X){
+	int rows = X.size();
+	int cols = X.empty() ? 0 : X[0].size();
 
-void init(int input_neurons,int neurons){
+	return {rows,cols};
+}
+
+pair<vector<vector<double>>, vector<double>> init(int input_neurons,int neurons){
 	vector<vector<double>> weights(neurons,vector<double>(input_neurons,0.0));
     vector<double> bias(neurons,0);
-    //vector<int> bias(0, neurons);
+   
     for(int i=0;i<neurons;i++){
-    	//vector <vector<double>> raw_weights;
-    	for(int j=0;j<neurons;j++){		
+    	for(int j=0;j<input_neurons;j++){		
     		weights[i][j] = randn();
     	}
     	bias[i] = randn();
     }
-    
-    for(int i=0;i<neurons;i++){
-    	for(int j=0;j<input_neurons;j++){
-    		cout << weights[i][j]<<",";
-    	}
-    	cout << " " << endl;
-    }
-    /*
-    vector<vector<double>> w_b = {
-	        weights, bias
-    };*/
-    //return w_b;
+   
+    return {weights,bias};
 }
+
+//vector <vector<double>> 
+
+vector<vector<double>> transpose(vector<vector<double>> X){
+	vector<vector<double>> transpose(x_shape[1],vector<double>(x_shape[0],0.0));
+	vector<int> t_shape = shape(transpose);
+
+	//cout<<endl;
+	//print(t_shape[1],t_shape[0],transpose);
+	//cout<< "trasnpose shape: "<<t_shape[0]<<","<<t_shape[1]<<endl;
+	for(int rows=0;rows<t_shape[1];rows++){
+			//transpose[0][rows] = X[rows][0];
+		for(int cols=0;cols<t_shape[0];cols++){
+			transpose[cols][rows] = X[rows][cols];
+		}
+	}
+	//cout<<endl;
+	//print(t_shape[1],t_shape[0],transpose);
+	return transpose;
+}
+
+
+void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){
+
+	vector<int> w_shape = shape(W);
+	//vector<int> b_shape = shape(B);
+	vector<int> x_shape = shape(X);
+	cout<< "weights shape: "<<w_shape[0]<<","<<w_shape[1]<<endl;
+	//cout<< "bias shape: "<<b_shape[0]<<","<<b_shape[1]<<endl;
+	cout<< "X shape: "<<x_shape[0]<<","<<x_shape[1]<<endl;
+	//transpose of W 
+	vector<vector<double>> weights_tranpose = transpose(W);
+	
+	//dot product
+	
+}
+
 
 double dotProduct(const vector<double>& v1 ,const vector<double>& v2){
 	double result = 0;
@@ -47,24 +88,33 @@ double dotProduct(const vector<double>& v1 ,const vector<double>& v2){
 		result += v1[i]*v2[i];
 	}
 	return result;
-
 }
 
 struct Layers{
 	vector <vector<double>> weights;
-	vector <vector<double>> bias;
-	vector <vector<double>> activation;
+	vector<double> bias;
+	vector <vector<double>> post_activation;
 	vector <vector<double>> previous;
 };
 
-//vector<vector<double>> 
+ 
+void build_hidden_layers(vector<tuple<int, int, string>> net_arc, vector<vector<double>> X){
+	map<int, Layers> layer;
+	cout<<X.size()<<endl;
+	vector<int> x_shape = shape(X);
+	for (auto [layer_idx, neurons, activation] : net_arc) {   
+		auto [weights, bias] = init(x_shape[1],neurons);
+		cout<<" "<<endl;
+		cout<<layer_idx<<endl;
+		print(x_shape[1],neurons,weights);
+		forwardPropogation(weights,bias,X);
+		//store data in a map using struct as a blueprint
+		layer[layer_idx].weights = weights;
+		layer[layer_idx].bias = bias;
 
-void build_hidden_layers(vector<tuple<int, int, string>> net_arc){
-	map<int, Layers> net;
-	for (auto [layer, neurons, activation] : net_arc) {
-	    
+		//layer[layer_idx].post_activation = forwardPropogation()
+		layer[layer_idx].previous = X;
 	}
-	
 }
 
 int main(){
@@ -85,7 +135,8 @@ int main(){
     		{3, 2, "softmax"}
     	};
     
-	build_hidden_layers(net_arc);
+	build_hidden_layers(net_arc,X);
     init(2,3);
+	transpose(X);
     return 0;
 }
