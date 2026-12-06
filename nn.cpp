@@ -71,6 +71,7 @@ vector<vector<double>> transpose(vector<vector<double>> X){
 }
 
 void dotProductMatrix(vector<vector<double>> m1 ,vector<vector<double>> m2){
+	
 	vector<int> m1_shape = shape(m1);
 	vector<int> m2_shape = shape(m2);
 	vector<vector<double>> productMatrix(m1_shape[0],vector<double>(m2_shape[1],0.0));
@@ -101,7 +102,32 @@ void dotProductMatrix(vector<vector<double>> m1 ,vector<vector<double>> m2){
 			cout<<endl;
 		}
 
-		//now its time to dot them 
+		//now its time to dot them
+		for(int i=0;i<m1_shape[0];i++){	
+		
+			for(int j=0;j<m2_shape[1];j++){//common
+				double sum = 0;
+				
+				//cout<<"Matrix1: "<<m1[i][j]<<endl;
+				for(int k=0;k<m2_shape[1];k++){
+				//	result = m1[i][j] * m2[k][j];
+					cout<<"Matrix1: "<<m1[i][j]<<endl;
+					cout<<"Matrix2: "<<m2[k][j]<<endl;
+					cout<<"Multiple: "<<m1[i][j]*m2[k][j]<<endl;
+					sum += m1[i][k]*m2[k][j];
+					cout<<endl;
+					//productMatrix[i][k] = sum;
+				}
+				cout<<"Sum is: "<<sum<<endl;
+				productMatrix[i][j] = sum;
+				
+			}
+		}
+		cout<<endl;	
+		cout<<endl;
+		cout<<endl;
+		//print(m1_shape[1],m2_shape[0],productMatrix);
+		
 		
 	//}
 	vector<int> d_shape = shape(productMatrix);
@@ -129,7 +155,7 @@ void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vecto
 	cout<< "transpose weights shape: "<<t_weights_shape[0]<<","<<t_weights_shape[1]<<endl;
 	cout<<endl;
 	cout<<endl;
-	dotProductMatrix(X,weights_transpose);
+//	dotProductMatrix(X,weights_transpose);
 }
 
 double dotProduct(const vector<double>& v1 ,const vector<double>& v2){
@@ -175,18 +201,27 @@ int main(){
         {2,3,7},
         
     };
+    vector<vector<double>> W  = {
+        {1, 2,  0},
+        {0, 1, -1},
+        {2, 0,  1}
+    };
+   // dotProductMatrix(X,W)
     
 	vector<double> bi = {1,4,7};
 	//double v = dotProduct(X[0],bi);
 	
     vector<tuple<int, int, string>> net_arc = {
-    	    {1, 2, "relu"},
+    	    {1, 3, "relu"},
     	    {2, 4, "sigmoid"},
-    		{3, 2, "softmax"}
+    		{3, 3, "softmax"}
     	};
     
 	build_hidden_layers(net_arc,X);
     init(2,3);
 	transpose(X);
+
+
+	dotProductMatrix(X,W);
     return 0;
 }
