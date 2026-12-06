@@ -17,21 +17,22 @@ double randn(){
     return dist(gen);
 }
 
-void print(int input_neurons,int neurons,vector<vector<double>> weights){
-	for(int i=0;i<neurons;i++){
-		for(int j=0;j<input_neurons;j++){
+template <typename T>
+vector<int> shape(vector<vector<T>> X){
+	int rows = X.size();
+    int cols = X.empty() ? 0 : X[0].size();
+    return {rows,cols};
+}
+
+void print(vector<vector<double>> weights){
+	vector<int> shape_ = shape(weights);
+	
+	for(int i=0;i<shape_[0];i++){
+		for(int j=0;j<shape_[1];j++){
 	    	cout << weights[i][j]<<",";
     	}
     	cout << " " << endl;
 	}
-}
-
-template <typename T>
-vector<int> shape(vector<vector<T>> X){
-	int rows = X.size();
-	int cols = X.empty() ? 0 : X[0].size();
-
-	return {rows,cols};
 }
 
 pair<vector<vector<double>>, vector<double>> init(int input_neurons,int neurons){
@@ -66,76 +67,60 @@ vector<vector<double>> transpose(vector<vector<double>> X){
 		}
 	}
 	cout<<endl;
-	print(t_shape[1],t_shape[0],transpose);
+	print(transpose);
 	return transpose;
 }
 
-void dotProductMatrix(vector<vector<double>> m1 ,vector<vector<double>> m2){
+vector<vector<double>> dotProductMatrix(vector<vector<double>> m1 ,vector<vector<double>> m2){
 	
 	vector<int> m1_shape = shape(m1);
 	vector<int> m2_shape = shape(m2);
 	vector<vector<double>> productMatrix(m1_shape[0],vector<double>(m2_shape[1],0.0));
-
-
-	//for(int k=0;k<m1_shape[0];k++){
-	
-		vector<double> raw_v1;
-		vector<double> raw_v2;
-		//rows by row 
-		for(int i=0;i<m1_shape[0];i++){
-			cout << "Row " << i << ": ";
-			for(int j=0;j<m1_shape[1];j++){
-				cout<<m1[i][j]<<" ";
-				//raw_v1[i][j] = m1[i][j];
-			}
-			cout <<endl;
-		}
-
-		//cols by cols
-		
-		for(int j=0;j<m2_shape[1];j++){
-			cout << "col" << j << ": ";
-			for(int i=0;i<m2_shape[0];i++){
-				cout<<m2[i][j]<<" ";
-			//	raw_v2[j][i] = m2[j][i];
-			}
-			cout<<endl;
-		}
-
-		//now its time to dot them
-		for(int i=0;i<m1_shape[0];i++){	
-		
-			for(int j=0;j<m2_shape[1];j++){//common
-				double sum = 0;
-				
+	//now its time to dot them
+	for(int i=0;i<m1_shape[0];i++){		
+		for(int j=0;j<m2_shape[1];j++){//common
+			double sum = 0;
+			//cout<<"Matrix1: "<<m1[i][j]<<endl;
+			for(int k=0;k<m2_shape[1];k++){
+			//	result = m1[i][j] * m2[k][j];
 				//cout<<"Matrix1: "<<m1[i][j]<<endl;
-				for(int k=0;k<m2_shape[1];k++){
-				//	result = m1[i][j] * m2[k][j];
-					cout<<"Matrix1: "<<m1[i][j]<<endl;
-					cout<<"Matrix2: "<<m2[k][j]<<endl;
-					cout<<"Multiple: "<<m1[i][j]*m2[k][j]<<endl;
-					sum += m1[i][k]*m2[k][j];
-					cout<<endl;
-					//productMatrix[i][k] = sum;
+				//cout<<"Matrix2: "<<m2[k][j]<<endl;
+				//cout<<"Multiple: "<<m1[i][j]*m2[k][j]<<endl;
+				sum += m1[i][k]*m2[k][j];
+				//cout<<endl;
+				//productMatrix[i][k] = sum;
 				}
 				cout<<"Sum is: "<<sum<<endl;
-				productMatrix[i][j] = sum;
-				
+				productMatrix[i][j] = sum;				
 			}
 		}
-		cout<<endl;	
-		cout<<endl;
-		cout<<endl;
-		//print(m1_shape[1],m2_shape[0],productMatrix);
 		
-		
-	//}
-	vector<int> d_shape = shape(productMatrix);
-	print(d_shape[1],d_shape[0],productMatrix);
+		return productMatrix;
 }
 
-void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){
+//Addition of Matrix
+vector<vector<double>> operationMatrix(vector<vector<double>> m1, vector<vector<double>> m2,string operation){
+	cout<<"Opration Matrix"<<endl;
+	vector<int> m1_shape = shape(m1);//cuz both must have same shape
+	vector<vector<double>> finalMatrix(m1_shape[0],vector<double>(m1_shape[1],0.0));
+		
+	for(int i=0;i<m1_shape[0];i++){
+		for(int j=0;j<m1_shape[1];j++){
+			if(operation == "addition"){
+				finalMatrix[i][j] = m1[i][j] + m2[i][j];
+			}else if(operation == "subraction"){
+				finalMatrix[i][j] = m1[i][j] - m2[i][j];
+			}else{cout<<"Invalid Input try addition or subraction"<<endl;}
+		}
+	}
 
+	print(finalMatrix);
+	return finalMatrix;
+}
+
+
+void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){
+	cout<<"Forward Pass"<<endl;
 	vector<int> w_shape = shape(W);
 	//vector<int> b_shape = shape(B);
 	vector<int> x_shape = shape(X);
@@ -144,28 +129,19 @@ void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vecto
 	cout<< "X shape: "<<x_shape[0]<<","<<x_shape[1]<<endl;
 	//transpose of W 
 	vector<vector<double>> weights_transpose = transpose(W);
-	
-	//print()
-	//dot product
-
 	vector<int> t_weights_shape = shape(weights_transpose);
 	cout<<endl;
 	cout<<endl;
-	print(t_weights_shape[1],t_weights_shape[0],weights_transpose);
-	cout<< "transpose weights shape: "<<t_weights_shape[0]<<","<<t_weights_shape[1]<<endl;
+	//print(t_weights_shape[1],t_weights_shape[0],weights_transpose);
+	//cout<< "transpose weights shape: "<<t_weights_shape[0]<<","<<t_weights_shape[1]<<endl;
 	cout<<endl;
 	cout<<endl;
-//	dotProductMatrix(X,weights_transpose);
-}
 
-double dotProduct(const vector<double>& v1 ,const vector<double>& v2){
-	double result = 0;
-	for(size_t i=0;i<v1.size();i++){
-		result += v1[i]*v2[i];
-	}
-	return result;
+ 	// X @ W.T + B
+ 	vector<vector<double>> Z = operationMatrix((dotProductMatrix(X,weights_transpose)),B,"addition");
+	print(Z);
+	 	
 }
-
 
 struct Layers{
 	vector <vector<double>> weights;
@@ -183,7 +159,7 @@ void build_hidden_layers(vector<tuple<int, int, string>> net_arc, vector<vector<
 		auto [weights, bias] = init(x_shape[1],neurons);
 		cout<<" "<<endl;
 		cout<<layer_idx<<endl;
-		print(x_shape[1],neurons,weights);
+		print(weights);
 		forwardPropogation(weights,bias,X);
 		//store data in a map using struct as a blueprint
 		layer[layer_idx].weights = weights;
@@ -204,7 +180,7 @@ int main(){
     vector<vector<double>> W  = {
         {1, 2,  0},
         {0, 1, -1},
-        {2, 0,  1}
+       // {2, 0,  1}
     };
    // dotProductMatrix(X,W)
     
@@ -217,11 +193,12 @@ int main(){
     		{3, 3, "softmax"}
     	};
     
-	build_hidden_layers(net_arc,X);
-    init(2,3);
-	transpose(X);
+	//build_hidden_layers(net_arc,X);
+    //init(2,3);
+	//transpose(X);
 
 
-	dotProductMatrix(X,W);
+	//dotProductMatrix(X,W);
+	additionMatrix(X,W,"subraction");
     return 0;
 }
