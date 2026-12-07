@@ -23,6 +23,7 @@ vector<int> shape(vector<vector<T>> X){
     return {rows,cols};
 }
 
+//funtion overloaded
 void print(vector<vector<double>> weights){
 	vector<int> shape_ = shape(weights);
 	
@@ -34,6 +35,14 @@ void print(vector<vector<double>> weights){
 	}
 }
 
+void print(vector<double> weights){
+	
+	for(int i=0;i<weights.size();i++){
+		cout << weights[i]<<",";
+    	}
+    	cout << " " << endl;
+	
+}
 vector<vector<double>> reLU(vector<vector<double>> Z){
 	cout<<"reLU working"<<endl;
 	vector<int> z_shape = shape(Z);
@@ -76,8 +85,8 @@ vector<vector<double>> transpose(vector<vector<double>> X){
 			transpose[cols][rows] = X[rows][cols];
 		}
 	}
-	cout<<"Matrix transposed!" <<endl;
-	print(transpose);
+	///cout<<"Matrix transposed!" <<endl;
+	//print(transpose);
 	return transpose;
 }
 
@@ -87,6 +96,10 @@ vector<vector<double>> dotProductMatrix(vector<vector<double>> m1 ,vector<vector
 	vector<int> m2_shape = shape(m2);
 	cout<<"Matrix 1 shape: "<<m1_shape[0]<<","<<m1_shape[1]<<endl;
 	cout<<"Matrix 2 shape: "<<m2_shape[0]<<","<<m2_shape[1]<<endl;
+
+	if (m1_shape[1] != m2_shape[0]) {
+        throw invalid_argument("Matrix dimensions do not match!");
+    }
 	
 	vector<vector<double>> productMatrix(m1_shape[0],vector<double>(m2_shape[1],0.0));
 	//now its time to dot them
@@ -94,7 +107,7 @@ vector<vector<double>> dotProductMatrix(vector<vector<double>> m1 ,vector<vector
 		for(int j=0;j<m2_shape[1];j++){//common
 			double sum = 0;
 			//cout<<"Matrix1: "<<m1[i][j]<<endl;
-			for(int k=0;k<m2_shape[1];k++){
+			for(int k=0;k<m1_shape[1];k++){
 			//	result = m1[i][j] * m2[k][j];
 				//cout<<"Matrix1: "<<m1[i][j]<<endl;
 				//cout<<"Matrix2: "<<m2[k][j]<<endl;
@@ -107,8 +120,8 @@ vector<vector<double>> dotProductMatrix(vector<vector<double>> m1 ,vector<vector
 				productMatrix[i][j] = sum;				
 			}
 		}
-		cout<<"Matrix dot product done!" <<endl;
-		print(productMatrix);
+		//cout<<"Matrix dot product done!" <<endl;
+		//print(productMatrix);
 		cout<<endl;
 		return productMatrix;
 }
@@ -131,8 +144,8 @@ vector<vector<double>> operationMatrix(vector<vector<double>> m1, vector<vector<
 		}
 	}
 
-	cout<<"Matrix Opration done!" <<endl;
-	print(finalMatrix);
+	//cout<<"Matrix Opration done!" <<endl;
+	//print(finalMatrix);
 	cout<<endl;
 	return finalMatrix;
 }
@@ -153,36 +166,35 @@ vector<vector<double>> operationMatrix(vector<vector<double>> m1,vector<double> 
 		}
 	}
 
-	cout<<"Matrix Opration done! ND and 1D " <<endl;
-	print(finalMatrix);
-	cout<<endl;
+	//cout<<"Matrix Opration done! ND and 1D " <<endl;
+	//print(finalMatrix);
+	//cout<<endl;
 	return finalMatrix;
 }
 
 pair <vector<vector<double>>,vector<vector<double>>> forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){
-	cout<<"Forward Pass"<<endl;
+	//cout<<"Forward Pass"<<endl;
 	vector<int> w_shape = shape(W);
 	//vector<int> b_shape = shape(B);
 	vector<int> x_shape = shape(X);
-	cout<< "weights shape: "<<w_shape[0]<<","<<w_shape[1]<<endl;
+	//cout<< "weights shape: "<<w_shape[0]<<","<<w_shape[1]<<endl;
 	//cout<< "bias shape: "<<b_shape[0]<<","<<b_shape[1]<<endl;
-	cout<< "X shape: "<<x_shape[0]<<","<<x_shape[1]<<endl;
+	//cout<< "X shape: "<<x_shape[0]<<","<<x_shape[1]<<endl;
 	//transpose of W 
 	vector<vector<double>> weights_transpose = transpose(W);
 	vector<int> t_weights_shape = shape(weights_transpose);
-	cout<<endl;
-	cout<<endl;
+	//cout<<endl;
+	//cout<<endl;
 	//print(t_weights_shape[1],t_weights_shape[0],weights_transpose);
 	//cout<< "transpose weights shape: "<<t_weights_shape[0]<<","<<t_weights_shape[1]<<endl;
-	cout<<endl;
-	cout<<endl;
+	//cout<<endl;
+	//cout<<endl;
 
  	// X @ W.T + B
  	vector<vector<double>> Z = operationMatrix((dotProductMatrix(X,weights_transpose)),B,"addition");
 	vector<int> shape_z = shape(Z);
-	cout<<"Z shape: "<< shape_z[0]<<","<<shape_z[1]<<endl;
+	//cout<<"Z shape: "<< shape_z[0]<<","<<shape_z[1]<<endl;
 	vector<vector<double>> A = reLU(Z);
-	
 	return {Z,A};
 }
 
@@ -195,15 +207,13 @@ struct Layers{
 };
 
  
-void build_hidden_layers(vector<tuple<int, int, string>> net_arc, vector<vector<double>> X){
+map<int,Layers> build_hidden_layers(vector<tuple<int, int, string>> net_arc, vector<vector<double>> X){
 	map<int, Layers> layer;
-	cout<<X.size()<<endl;
-	vector<int> x_shape = shape(X);
-	for (auto [layer_idx, neurons, activation] : net_arc) {   
+
+	for (auto [layer_idx, neurons, activation] : net_arc) {
+		vector<int> x_shape = shape(X);
+	   
 		auto [weights, bias] = init(x_shape[1],neurons);
-		cout<<" "<<endl;
-		cout<<"layer iter: "<< layer_idx<<endl;
-		print(weights);
 		auto [Z,A] = forwardPropogation(weights,bias,X);
 
 		//store data in a map using struct as a blueprint
@@ -212,7 +222,11 @@ void build_hidden_layers(vector<tuple<int, int, string>> net_arc, vector<vector<
 		layer[layer_idx].pre_activation = Z;
 		layer[layer_idx].post_activation = A;
 		layer[layer_idx].previous = X;
+		cout<<"Build layer X shape: "<<x_shape[0]<<","<<x_shape[1]<<endl;
+		X = A;
 	}
+
+	return layer;
 }
 
 int main(){
@@ -234,10 +248,33 @@ int main(){
     };	
     vector<tuple<int, int, string>> net_arc = {
     	    {1, 3, "relu"},
-    	    {2, 3, "sigmoid"},
+    	    {2, 4, "sigmoid"},
     		{3, 3, "softmax"}
     	};
     
-	build_hidden_layers(net_arc,X);
+	cout<<endl;
+	cout<<endl;
+	cout<<endl;
+	map<int, Layers> network;
+	network = build_hidden_layers(net_arc, X);
+	for (const auto& [layer_idx, data] : network){
+    	cout << "Layer: " << layer_idx << endl;
+    	cout << "Weights:" << endl;
+    	print(data.weights);
+
+    	cout << "Bias:" << endl;
+    	print(data.bias);
+
+    	cout << "Pre Activation:" << endl;
+    	print(data.pre_activation);
+
+    	cout << "Post Activation:" << endl;
+    	print(data.post_activation);
+
+		cout<<"Previous"<<endl;
+		print(data.previous);
+		cout<<endl;
+	}
+
     return 0;
 }
