@@ -8,8 +8,7 @@ using namespace std;
 #include <stdexcept>
 #include <utility> // for structure blinding(reture data in pairs)
 //#include "matrix.h"
-double dotProduct(const vector<double>& v1 ,const vector<double>& v2);
-
+double dotProduct(const vector<double>& v1 ,const vector<double>& v2); 
 double randn(){
 	//double randn_ =  ((double)(rand() % 100000000) + 1) / 100000001;
 	static mt19937 gen(random_device{}());
@@ -35,6 +34,18 @@ void print(vector<vector<double>> weights){
 	}
 }
 
+vector<vector<double>> reLU(vector<vector<double>> Z){
+	cout<<"reLU working"<<endl;
+	vector<int> z_shape = shape(Z);
+	for(int i=0;i<z_shape[0];i++){
+		for(int j=0;j<z_shape[1];j++){
+			if(Z[i][j] < 0.0){
+				Z[i][j] = 0.0;
+			}
+		}
+	}
+	return Z;
+}
 pair<vector<vector<double>>, vector<double>> init(int input_neurons,int neurons){
 	vector<vector<double>> weights(neurons,vector<double>(input_neurons,0.0));
     vector<double> bias(neurons,0);
@@ -49,10 +60,9 @@ pair<vector<vector<double>>, vector<double>> init(int input_neurons,int neurons)
     return {weights,bias};
 }
 
-//vector <vector<double>> 
+
 
 vector<vector<double>> transpose(vector<vector<double>> X){
-
 	vector<int> x_shape = shape(X);
 	vector<vector<double>> transpose(x_shape[1],vector<double>(x_shape[0],0.0));
 	vector<int> t_shape = shape(transpose);
@@ -66,15 +76,18 @@ vector<vector<double>> transpose(vector<vector<double>> X){
 			transpose[cols][rows] = X[rows][cols];
 		}
 	}
-	cout<<endl;
+	cout<<"Matrix transposed!" <<endl;
 	print(transpose);
 	return transpose;
 }
 
 vector<vector<double>> dotProductMatrix(vector<vector<double>> m1 ,vector<vector<double>> m2){
-	
+	cout<<"Inside dotproduct funtion"<<endl;
 	vector<int> m1_shape = shape(m1);
 	vector<int> m2_shape = shape(m2);
+	cout<<"Matrix 1 shape: "<<m1_shape[0]<<","<<m1_shape[1]<<endl;
+	cout<<"Matrix 2 shape: "<<m2_shape[0]<<","<<m2_shape[1]<<endl;
+	
 	vector<vector<double>> productMatrix(m1_shape[0],vector<double>(m2_shape[1],0.0));
 	//now its time to dot them
 	for(int i=0;i<m1_shape[0];i++){		
@@ -90,15 +103,19 @@ vector<vector<double>> dotProductMatrix(vector<vector<double>> m1 ,vector<vector
 				//cout<<endl;
 				//productMatrix[i][k] = sum;
 				}
-				cout<<"Sum is: "<<sum<<endl;
+			
 				productMatrix[i][j] = sum;				
 			}
 		}
-		
+		cout<<"Matrix dot product done!" <<endl;
+		print(productMatrix);
+		cout<<endl;
 		return productMatrix;
 }
 
-//Addition of Matrix
+//Addition and subtraction of Matrix
+//overloaded function of opeartion matrix
+//matrix 1 is ND and matrix 2 is ND
 vector<vector<double>> operationMatrix(vector<vector<double>> m1, vector<vector<double>> m2,string operation){
 	cout<<"Opration Matrix"<<endl;
 	vector<int> m1_shape = shape(m1);//cuz both must have same shape
@@ -114,12 +131,35 @@ vector<vector<double>> operationMatrix(vector<vector<double>> m1, vector<vector<
 		}
 	}
 
+	cout<<"Matrix Opration done!" <<endl;
 	print(finalMatrix);
+	cout<<endl;
+	return finalMatrix;
+}
+//overloaded function of opeartion matrix
+//matrix 1 is ND and matrix 2 is 1D
+vector<vector<double>> operationMatrix(vector<vector<double>> m1,vector<double> m2,string operation){
+	cout<<"Opration Matrix"<<endl;
+	vector<int> m1_shape = shape(m1);//cuz both must have same shape
+	vector<vector<double>> finalMatrix(m1_shape[0],vector<double>(m1_shape[1],0.0));
+		
+	for(int i=0;i<m1_shape[0];i++){
+			for(int j=0;j<m1_shape[1];j++){
+				if(operation == "addition"){
+					finalMatrix[i][j] = m1[i][j] + m2[i];
+			}else if(operation == "subraction"){
+					finalMatrix[i][j] = m1[i][j] - m2[i];
+			}else{cout<<"Invalid Input try addition or subraction"<<endl;}
+		}
+	}
+
+	cout<<"Matrix Opration done! ND and 1D " <<endl;
+	print(finalMatrix);
+	cout<<endl;
 	return finalMatrix;
 }
 
-
-void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){
+pair <vector<vector<double>>,vector<vector<double>>> forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){
 	cout<<"Forward Pass"<<endl;
 	vector<int> w_shape = shape(W);
 	//vector<int> b_shape = shape(B);
@@ -139,13 +179,17 @@ void forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vecto
 
  	// X @ W.T + B
  	vector<vector<double>> Z = operationMatrix((dotProductMatrix(X,weights_transpose)),B,"addition");
-	print(Z);
-	 	
+	vector<int> shape_z = shape(Z);
+	cout<<"Z shape: "<< shape_z[0]<<","<<shape_z[1]<<endl;
+	vector<vector<double>> A = reLU(Z);
+	
+	return {Z,A};
 }
 
 struct Layers{
 	vector <vector<double>> weights;
 	vector<double> bias;
+	vector<vector<double>> pre_activation;
 	vector <vector<double>> post_activation;
 	vector <vector<double>> previous;
 };
@@ -158,47 +202,42 @@ void build_hidden_layers(vector<tuple<int, int, string>> net_arc, vector<vector<
 	for (auto [layer_idx, neurons, activation] : net_arc) {   
 		auto [weights, bias] = init(x_shape[1],neurons);
 		cout<<" "<<endl;
-		cout<<layer_idx<<endl;
+		cout<<"layer iter: "<< layer_idx<<endl;
 		print(weights);
-		forwardPropogation(weights,bias,X);
+		auto [Z,A] = forwardPropogation(weights,bias,X);
+
 		//store data in a map using struct as a blueprint
 		layer[layer_idx].weights = weights;
 		layer[layer_idx].bias = bias;
-
-		//layer[layer_idx].post_activation = forwardPropogation()
+		layer[layer_idx].pre_activation = Z;
+		layer[layer_idx].post_activation = A;
 		layer[layer_idx].previous = X;
 	}
 }
 
 int main(){
-	
 	vector <vector<double>> X = {
-	    {1,0,5},
-        {2,3,7},
+	    {1,0,-5},
+        {-2,3,7},
         
     };
     vector<vector<double>> W  = {
-        {1, 2,  0},
+        {-1, 2,  0},
         {0, 1, -1},
        // {2, 0,  1}
     };
-   // dotProductMatrix(X,W)
-    
-	vector<double> bi = {1,4,7};
-	//double v = dotProduct(X[0],bi);
-	
+
+	vector<double> b = {
+	    {0.1},
+        {-0.2},
+        {0.05}
+    };	
     vector<tuple<int, int, string>> net_arc = {
     	    {1, 3, "relu"},
-    	    {2, 4, "sigmoid"},
+    	    {2, 3, "sigmoid"},
     		{3, 3, "softmax"}
     	};
     
-	//build_hidden_layers(net_arc,X);
-    //init(2,3);
-	//transpose(X);
-
-
-	//dotProductMatrix(X,W);
-	additionMatrix(X,W,"subraction");
+	build_hidden_layers(net_arc,X);
     return 0;
 }
