@@ -63,9 +63,9 @@ vector<vector<double>> reLU_derivative(vector<vector<double>> Z){
     vector<int> z_shape = shape(Z);
     for(int i=0;i<z_shape[0];i++){
         for(int j=0;j<z_shape[1];j++){
-            if(Z[i][j] < 0.0){
+            if(Z[i][j] <= 0.0){
                 Z[i][j] = 0.0;
-            }else{Z[i][j]==1.0;}
+            }else{Z[i][j]=1.0;} //im noob i was doing == instead of = 
         }
     }
     return Z;
@@ -184,9 +184,9 @@ vector<vector<double>> operationMatrix(vector<vector<double>> m1, vector<vector<
 //overloaded function of opeartion matrix
 //matrix 1 is ND and matrix 2 is 1D
 vector<vector<double>> operationMatrix(vector<vector<double>> m1,vector<double> m2,string operation){
-    //cout<<operation<<" Opration Matrix 2D and 1D..."<<endl;
+    cout<<operation<<" Opration Matrix 2D and 1D..."<<endl;
     vector<int> m1_shape = shape(m1);//cuz both must have same shape
-    //cout<<"operation matrix 2D and 1D M1 shape: "<<m1_shape[0]<<","<<m1_shape[1]<<endl;
+    cout<<"operation matrix 2D and 1D M1 shape: "<<m1_shape[0]<<","<<m1_shape[1]<<endl;
 
     vector<vector<double>> finalMatrix(m1_shape[0],vector<double>(m1_shape[1],0.0));
     cout << "Operation received: [" << operation << "]" << endl;
@@ -206,10 +206,14 @@ vector<vector<double>> operationMatrix(vector<vector<double>> m1,vector<double> 
     return finalMatrix;
 }
 
+//overloaded function of opeartion matrix
+//matrix 1 is 1D and matrix 2 is 1D
 vector<double> operationMatrix(vector<double> m1, vector<double> m2,string operation){
     cout<<"Opration Matrix 1D and 1D"<<endl;
     vector<double> finalMatrix(m1.size(),0.0);
-    cout<<m1.size()<<","<<m2.size()<<endl;
+    cout<<"MATRIX OPERATION 1D and 1D " <<m1.size()<<","<<m2.size()<<endl;
+    print(m1);
+    print(m2);
     for(size_t i=0;i<m1.size();i++){  
             if(operation == "addition"){
                 finalMatrix[i] = m1[i] + m2[i];
@@ -309,6 +313,7 @@ vector<vector<double>> mse_loss(vector<double> y,vector<vector<double>> y_pred){
 
 //Backprogation 
 void backpropogation(map<int,Layers> hidden_layer,map<int,Layers> output_layer,vector<double> y,double learning_rate){
+    print(output_layer[0].weights);
     vector<vector<double>> y_pred = output_layer[0].pre_activation;
     vector<vector<double>> dz = mse_loss(y,y_pred); //loss
     double m = 1/y.size();
@@ -321,28 +326,37 @@ void backpropogation(map<int,Layers> hidden_layer,map<int,Layers> output_layer,v
         db += row[0];
     }
     //update weights and bias
-    output_layer[0]["weights"] = operationMatrix(output_layer[0]["weights"],scalerDotProduct(learning_rate,dw),"subtraction");
-    output_layer[0]["bias"] = operationMatrix(output_layer[0]["bias"],scalerDotProduct(learning_rate,db),"subtraction");
+    //output_layer[0]["weights"] = operationMatrix(output_layer[0]["weights"],scalerDotProduct(learning_rate,dw),"subtraction");
+    //output_layer[0]["bias"] = operationMatrix(output_layer[0]["bias"],scalerDotProduct(learning_rate,db),"subtraction");
     //hidden layer 
-    for (auto& [layer_idx, data] : hidden_layer){
-        vector<vector<double>> dA = dotProductMatrix(dz,dw_out);
+    for (auto it = hidden_layer.rbegin();it != hidden_layer.rend(); ++it){
+        int layer_idx = it->first;
+        auto& data = it->second;
+        //vector<vector<double>> dA = dotProductMatrix(dz,transpose(dw_out));
+        vector<vector<double>> dA = dotProductMatrix(dz, transpose(dw_out));
+        
+        cout<<endl;
+        print(dw_out);
         vector<vector<double>> dZ = dotProductMatrix(dA,reLU_derivative(data.pre_activation));
+        vector<vector<double>> dW = dotProductMatrix(dZ,data.previous);
+        vector<double> dB(dZ[0].size(), 0.0);
 
-        vector<vector<double>> dW = dotProductMatrix(transpose(dZ),data.previous);
-        vector<double> dB(dZ.size(), 0.0);
-        for (size_t i = 0; i < dz.size(); i++) {
-            dB[i] = accumulate(dZ[i].begin(), dZ[i].end(), 0.0);
+        for (size_t j = 0; j < dZ[0].size(); j++) {
+            for (size_t i = 0; i < dZ.size(); i++) {
+                 dB[j] += dZ[i][j];
+            }
         }
 
         //update weights 
         data.weights = operationMatrix(data.weights,scalerDotProduct(learning_rate,dW),"subtraction");
-        data.bias = operationMatrix(data.bias,scalerDotProduct(learning_rate,dB),"subtraction");
+        data.bias = operationMatrix(data.bias,dB,"subtraction");
+        //print(data.weights);
+        //print(dW);
         dw_out = data.weights;
         dz = dZ;
     }
 }
 
-//Gradient Decends
 
 int main(){
     vector <vector<double>> X = {
@@ -355,7 +369,8 @@ int main(){
     vector<tuple<int, int, string>> net_arc = {
         {1, 3, "relu"},
         {2, 4, "sigmoid"},
-        {3, 3, "softmax"}
+        {3, 8,  "sigmoid"},
+        {3, 8, "softmax"}
     };
     
     cout<<endl;
