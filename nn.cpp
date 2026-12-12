@@ -163,6 +163,10 @@ vector<double> scalerDotProduct(double a,vector<double> matrix){
 //matrix 1 is ND and matrix 2 is ND
 vector<vector<double>> operationMatrix(vector<vector<double>> m1, vector<vector<double>> m2,string operation){
     cout<<"Opration Matrix ND"<<endl;
+    cout<<"Matrix 1: "<<endl;
+    print(m1);
+    cout<<"Matrix 2: "<<endl;
+    print(m2);
     vector<int> m1_shape = shape(m1);//cuz both must have same shape
     vector<vector<double>> finalMatrix(m1_shape[0],vector<double>(m1_shape[1],0.0));
         
@@ -172,6 +176,9 @@ vector<vector<double>> operationMatrix(vector<vector<double>> m1, vector<vector<
                 finalMatrix[i][j] = m1[i][j] + m2[i][j];
             }else if(operation == "subtraction"){
                 finalMatrix[i][j] = m1[i][j] - m2[i][j];
+            }else if(operation == "multiply"){
+                cout<<"multiply"<<endl;
+                finalMatrix[i][j] = m1[i][j] * m2[i][j];
             }else{cout<<"Invalid Input try addition or subtraction"<<endl;}
         }
     }
@@ -197,6 +204,9 @@ vector<vector<double>> operationMatrix(vector<vector<double>> m1,vector<double> 
             }else if(operation == "subtraction"){
                     cout<<"sub"<<endl;
                     finalMatrix[i][j] = m1[i][j] - m2[j];
+            }else if(operation == "multiply"){
+                cout<<"multiply"<<endl;
+                finalMatrix[i][j] = m1[i][j] * m2[j];
             }else{cout<<"Invalid Input try addition or subtraction"<<endl;}
         }
     }
@@ -219,6 +229,9 @@ vector<double> operationMatrix(vector<double> m1, vector<double> m2,string opera
                 finalMatrix[i] = m1[i] + m2[i];
             }else if(operation == "subtraction"){
                 finalMatrix[i] = m1[i] - m2[i];
+            }else if(operation == "multiply"){
+                cout<<"multiply"<<endl;
+                finalMatrix[i] = m1[i] * m2[i];
             }else{cout<<"Invalid Input try addition or subtraction"<<endl;}
     }
 
@@ -332,13 +345,23 @@ void backpropogation(map<int,Layers> hidden_layer,map<int,Layers> output_layer,v
     for (auto it = hidden_layer.rbegin();it != hidden_layer.rend(); ++it){
         int layer_idx = it->first;
         auto& data = it->second;
+        cout<<"Hidden layer: "<< layer_idx<<endl;
         //vector<vector<double>> dA = dotProductMatrix(dz,transpose(dw_out));
-        vector<vector<double>> dA = dotProductMatrix(dz, transpose(dw_out));
+        vector<vector<double>> dA = dotProductMatrix(dz,transpose(dw_out));
         
         cout<<endl;
         print(dw_out);
-        vector<vector<double>> dZ = dotProductMatrix(dA,reLU_derivative(data.pre_activation));
-        vector<vector<double>> dW = dotProductMatrix(dZ,data.previous);
+        cout<<"dA"<<endl;
+        print(dA);
+        cout<<"pre activation"<<endl;
+        print(reLU_derivative(data.pre_activation));
+        vector<vector<double>> dZ = operationMatrix(dA,reLU_derivative(data.pre_activation),"multiply");//thiss will be a element vise multiply ohhhh
+        cout<<endl;
+        cout<<"reLU derivative"<<endl;
+        print(reLU_derivative(data.pre_activation));
+        cout<<"dA"<<endl;
+        print(dA);
+        vector<vector<double>> dW = dotProductMatrix(transpose(dZ),data.previous);
         vector<double> dB(dZ[0].size(), 0.0);
 
         for (size_t j = 0; j < dZ[0].size(); j++) {
@@ -348,8 +371,12 @@ void backpropogation(map<int,Layers> hidden_layer,map<int,Layers> output_layer,v
         }
 
         //update weights 
-        data.weights = operationMatrix(data.weights,scalerDotProduct(learning_rate,dW),"subtraction");
-        data.bias = operationMatrix(data.bias,dB,"subtraction");
+        cout<<endl;
+        print(data.weights);
+        cout<<endl;
+        print(dW);
+        //data.weights = operationMatrix(data.weights,scalerDotProduct(learning_rate,dW),"subtraction");
+        //data.bias = operationMatrix(data.bias,dB,"subtraction");
         //print(data.weights);
         //print(dW);
         dw_out = data.weights;
