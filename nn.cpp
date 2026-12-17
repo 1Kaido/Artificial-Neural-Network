@@ -150,12 +150,7 @@ vector<vector<double>> scalerDotProduct(double a,vector<vector<double>> matrix){
     return matrix;
 }
 
-vector<double> scalerDotProduct(double a,vector<double> matrix){
-    for(size_t i=0;i<matrix.size();i++){
-        matrix[i] = matrix[i]*a;
-    }
-    return matrix;
-}
+  
 
 //Addition and subtraction of Matrix
 //overloaded function of opeartion matrix

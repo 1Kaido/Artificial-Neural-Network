@@ -1,0 +1,3 @@
+C:/Users/Admin/Desktop/Artificial-Neural-Network/build/CMakeFiles/neural_network.dir
+C:/Users/Admin/Desktop/Artificial-Neural-Network/build/CMakeFiles/edit_cache.dir
+C:/Users/Admin/Desktop/Artificial-Neural-Network/build/CMakeFiles/rebuild_cache.dir
