@@ -2,9 +2,16 @@
 #include <vector>
 #include <map>
 #include <utility>
+#include <tuple>
+#include "matrix.hpp"
+#include "activations.hpp"
+#include "derivatives.hpp"
+#include "layer_blueprint.hpp"
+#include "utils.hpp"
 #include "layers.hpp"
-using namespace std;
+#include "loss.hpp"
 
+using namespace std;
 class Network {
     public:
         pair<vector<vector<double>>, vector<vector<double>>> forwardPropogation(vector<vector<double>> W,vector<double> B,vector<vector<double>> X);

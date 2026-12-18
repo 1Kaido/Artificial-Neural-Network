@@ -17,6 +17,7 @@ add_executable(neural_network
     src/derivatives.cpp
     src/activations.cpp
     src/utils.cpp
+    src/csv_loader.cpp
 )
 
 target_include_directories(neural_network PRIVATE

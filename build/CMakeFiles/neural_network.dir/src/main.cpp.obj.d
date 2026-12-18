@@ -176,7 +176,9 @@ CMakeFiles/neural_network.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h \
  C:/msys64/ucrt64/include/c++/16.1.0/utility \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp \
  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
  C:/msys64/ucrt64/include/c++/16.1.0/iostream \
@@ -199,5 +201,8 @@ CMakeFiles/neural_network.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.1.0/istream \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/istream.tcc \
  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
- C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
- C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp

@@ -1,4 +1,4 @@
-
+#include "loss.hpp"
 vector<vector<double>> mse_loss(vector<double> y,vector<vector<double>> y_pred){
     vector<vector<double>> final_matrix(y.size(), vector<double>(1, 0.0));
     for(size_t i=0;i<y.size();i++){

@@ -1,4 +1,4 @@
-
+#pragma once
 #include "matrix.hpp"
 #include <vector>
 #include <utility>

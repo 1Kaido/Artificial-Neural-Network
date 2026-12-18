@@ -160,6 +160,30 @@ src/activations.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\neural_network.dir\build.make CMakeFiles/neural_network.dir/src/activations.cpp.s
 .PHONY : src/activations.cpp.s
 
+src/csv_loader.obj: src/csv_loader.cpp.obj
+.PHONY : src/csv_loader.obj
+
+# target to build an object file
+src/csv_loader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\neural_network.dir\build.make CMakeFiles/neural_network.dir/src/csv_loader.cpp.obj
+.PHONY : src/csv_loader.cpp.obj
+
+src/csv_loader.i: src/csv_loader.cpp.i
+.PHONY : src/csv_loader.i
+
+# target to preprocess a source file
+src/csv_loader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\neural_network.dir\build.make CMakeFiles/neural_network.dir/src/csv_loader.cpp.i
+.PHONY : src/csv_loader.cpp.i
+
+src/csv_loader.s: src/csv_loader.cpp.s
+.PHONY : src/csv_loader.s
+
+# target to generate assembly for a file
+src/csv_loader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\neural_network.dir\build.make CMakeFiles/neural_network.dir/src/csv_loader.cpp.s
+.PHONY : src/csv_loader.cpp.s
+
 src/derivatives.obj: src/derivatives.cpp.obj
 .PHONY : src/derivatives.obj
 
@@ -388,6 +412,9 @@ help:
 	@echo ... src/activations.obj
 	@echo ... src/activations.i
 	@echo ... src/activations.s
+	@echo ... src/csv_loader.obj
+	@echo ... src/csv_loader.i
+	@echo ... src/csv_loader.s
 	@echo ... src/derivatives.obj
 	@echo ... src/derivatives.i
 	@echo ... src/derivatives.s

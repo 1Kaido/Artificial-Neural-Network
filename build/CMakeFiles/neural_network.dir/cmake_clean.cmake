@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/neural_network.dir/src/activations.cpp.obj"
   "CMakeFiles/neural_network.dir/src/activations.cpp.obj.d"
+  "CMakeFiles/neural_network.dir/src/csv_loader.cpp.obj"
+  "CMakeFiles/neural_network.dir/src/csv_loader.cpp.obj.d"
   "CMakeFiles/neural_network.dir/src/derivatives.cpp.obj"
   "CMakeFiles/neural_network.dir/src/derivatives.cpp.obj.d"
   "CMakeFiles/neural_network.dir/src/init.cpp.obj"
