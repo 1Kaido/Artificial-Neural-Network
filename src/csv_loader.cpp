@@ -4,7 +4,6 @@
 #include <sstream>
 #include <iostream>
 #include <stdexcept>
-
 using namespace std;
 
 vector<vector<double>> readMatrixCSV(const string& filename) {

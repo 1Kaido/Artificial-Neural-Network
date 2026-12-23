@@ -1,29 +1,22 @@
 
+#include <iostream>
 using namespace std;
-#include <vector>
-#include <random>
-#include <tuple>
-#include <string>
-#include <map>
-#include <stdexcept>
-#include <cmath>
-#include <utility> // for structure blinding(reture data in pairs)
-#include <numeric>
-#include "csv_loader.hpp"
-#include "optimization.hpp"
 #include "utils.hpp"
 int main(){
+
     vector<vector<double>> X = readMatrixCSV("datasets/X.csv");
     vector<double> y = readVectorCSV("datasets/y.csv");
+    vector<vector<double>> X_test = readMatrixCSV("datasets/X_test.csv");
+    vector<double> y_test = readVectorCSV("datasets/y_test.csv");
 
     vector<tuple<int, int, string>> net_arc = {
-    {1, 8, "relu"},
-    {2, 8, "relu"}
-};
+        {1, 32, "relu"},
+        {2, 16, "relu"},
+    };
 
     Optimizers obj;
-    auto [hidden_layer,output_layer] = obj.gradient_descent(X, y, net_arc, 1, 0.001,1000);
-    //double accuracy = cal_loss(y,pred);
-    //cout<<"accuracy: "<<accuracy<<endl;
+    obj.gradient_descent(X, y, net_arc, 1, 0.01,1000);
+    vector<vector<double>> y_pred = obj.predict(X_test);
+    cout<<"accuracy: "<<r2_score(y_test,y_pred)<<endl;
     return 0;
 }

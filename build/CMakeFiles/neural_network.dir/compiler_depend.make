@@ -3,7 +3,15 @@
 
 CMakeFiles/neural_network.dir/src/activations.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/activations.cpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -47,6 +55,7 @@ CMakeFiles/neural_network.dir/src/activations.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_allocator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_except.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_throw.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_insert.h \
@@ -70,8 +79,12 @@ CMakeFiles/neural_network.dir/src/activations.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_funcs.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_types.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_pair.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_uninitialized.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_vector.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf.tcc \
@@ -98,6 +111,7 @@ CMakeFiles/neural_network.dir/src/activations.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/debug/assertions.h \
   C:/msys64/ucrt64/include/c++/16.1.0/debug/debug.h \
   C:/msys64/ucrt64/include/c++/16.1.0/exception \
+  C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/alloc_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/atomicity.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/numeric_traits.h \
@@ -109,6 +123,7 @@ CMakeFiles/neural_network.dir/src/activations.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/iostream \
   C:/msys64/ucrt64/include/c++/16.1.0/istream \
   C:/msys64/ucrt64/include/c++/16.1.0/limits \
+  C:/msys64/ucrt64/include/c++/16.1.0/map \
   C:/msys64/ucrt64/include/c++/16.1.0/new \
   C:/msys64/ucrt64/include/c++/16.1.0/numeric \
   C:/msys64/ucrt64/include/c++/16.1.0/ostream \
@@ -137,6 +152,7 @@ CMakeFiles/neural_network.dir/src/activations.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/tuple \
   C:/msys64/ucrt64/include/c++/16.1.0/type_traits \
   C:/msys64/ucrt64/include/c++/16.1.0/typeinfo \
+  C:/msys64/ucrt64/include/c++/16.1.0/utility \
   C:/msys64/ucrt64/include/c++/16.1.0/vector \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/atomic_word.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++allocator.h \
@@ -368,8 +384,16 @@ CMakeFiles/neural_network.dir/src/csv_loader.cpp.obj: C:/Users/Admin/Desktop/Art
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/syslimits.h
 
 CMakeFiles/neural_network.dir/src/derivatives.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/derivatives.cpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -413,6 +437,7 @@ CMakeFiles/neural_network.dir/src/derivatives.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_allocator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_except.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_throw.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_insert.h \
@@ -436,8 +461,12 @@ CMakeFiles/neural_network.dir/src/derivatives.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_funcs.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_types.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_pair.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_uninitialized.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_vector.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf.tcc \
@@ -464,6 +493,7 @@ CMakeFiles/neural_network.dir/src/derivatives.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/debug/assertions.h \
   C:/msys64/ucrt64/include/c++/16.1.0/debug/debug.h \
   C:/msys64/ucrt64/include/c++/16.1.0/exception \
+  C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/alloc_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/atomicity.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/numeric_traits.h \
@@ -475,6 +505,7 @@ CMakeFiles/neural_network.dir/src/derivatives.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/iostream \
   C:/msys64/ucrt64/include/c++/16.1.0/istream \
   C:/msys64/ucrt64/include/c++/16.1.0/limits \
+  C:/msys64/ucrt64/include/c++/16.1.0/map \
   C:/msys64/ucrt64/include/c++/16.1.0/new \
   C:/msys64/ucrt64/include/c++/16.1.0/numeric \
   C:/msys64/ucrt64/include/c++/16.1.0/ostream \
@@ -503,6 +534,7 @@ CMakeFiles/neural_network.dir/src/derivatives.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/include/c++/16.1.0/tuple \
   C:/msys64/ucrt64/include/c++/16.1.0/type_traits \
   C:/msys64/ucrt64/include/c++/16.1.0/typeinfo \
+  C:/msys64/ucrt64/include/c++/16.1.0/utility \
   C:/msys64/ucrt64/include/c++/16.1.0/vector \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/atomic_word.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++allocator.h \
@@ -565,8 +597,16 @@ CMakeFiles/neural_network.dir/src/derivatives.cpp.obj: C:/Users/Admin/Desktop/Ar
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/xmmintrin.h
 
 CMakeFiles/neural_network.dir/src/init.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/init.cpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -610,6 +650,7 @@ CMakeFiles/neural_network.dir/src/init.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_allocator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_except.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_throw.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_insert.h \
@@ -633,9 +674,12 @@ CMakeFiles/neural_network.dir/src/init.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_funcs.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_types.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_pair.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_uninitialized.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_vector.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf.tcc \
@@ -662,6 +706,7 @@ CMakeFiles/neural_network.dir/src/init.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/debug/assertions.h \
   C:/msys64/ucrt64/include/c++/16.1.0/debug/debug.h \
   C:/msys64/ucrt64/include/c++/16.1.0/exception \
+  C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/alloc_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/atomicity.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/numeric_traits.h \
@@ -673,6 +718,7 @@ CMakeFiles/neural_network.dir/src/init.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/iostream \
   C:/msys64/ucrt64/include/c++/16.1.0/istream \
   C:/msys64/ucrt64/include/c++/16.1.0/limits \
+  C:/msys64/ucrt64/include/c++/16.1.0/map \
   C:/msys64/ucrt64/include/c++/16.1.0/new \
   C:/msys64/ucrt64/include/c++/16.1.0/numeric \
   C:/msys64/ucrt64/include/c++/16.1.0/ostream \
@@ -765,6 +811,7 @@ CMakeFiles/neural_network.dir/src/init.cpp.obj: C:/Users/Admin/Desktop/Artificia
 
 CMakeFiles/neural_network.dir/src/layers.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/layers.cpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
@@ -772,6 +819,7 @@ CMakeFiles/neural_network.dir/src/layers.cpp.obj: C:/Users/Admin/Desktop/Artific
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -975,7 +1023,16 @@ CMakeFiles/neural_network.dir/src/layers.cpp.obj: C:/Users/Admin/Desktop/Artific
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/xmmintrin.h
 
 CMakeFiles/neural_network.dir/src/loss.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/loss.cpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -987,6 +1044,8 @@ CMakeFiles/neural_network.dir/src/loss.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/bit \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/alloc_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/allocator.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_ios.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_ios.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_string.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_string.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/char_traits.h \
@@ -1004,8 +1063,11 @@ CMakeFiles/neural_network.dir/src/loss.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/bits/hash_bytes.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/invoke.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ios_base.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/istream.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_classes.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_classes.tcc \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_facets.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_facets.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/localefwd.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/memory_resource.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/memoryfwd.h \
@@ -1014,7 +1076,11 @@ CMakeFiles/neural_network.dir/src/loss.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_allocator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_except.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_throw.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_insert.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_print.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/postypes.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/predefined_ops.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ptr_traits.h \
@@ -1034,10 +1100,16 @@ CMakeFiles/neural_network.dir/src/loss.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_funcs.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_types.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_pair.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_uninitialized.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_vector.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf.tcc \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf_iterator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/string_view.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stringfwd.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/uniform_int_dist.h \
@@ -1056,25 +1128,33 @@ CMakeFiles/neural_network.dir/src/loss.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/cstdio \
   C:/msys64/ucrt64/include/c++/16.1.0/cstdlib \
   C:/msys64/ucrt64/include/c++/16.1.0/cwchar \
+  C:/msys64/ucrt64/include/c++/16.1.0/cwctype \
   C:/msys64/ucrt64/include/c++/16.1.0/debug/assertions.h \
   C:/msys64/ucrt64/include/c++/16.1.0/debug/debug.h \
   C:/msys64/ucrt64/include/c++/16.1.0/exception \
+  C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/alloc_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/atomicity.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/numeric_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/string_conversions.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/type_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/initializer_list \
+  C:/msys64/ucrt64/include/c++/16.1.0/ios \
   C:/msys64/ucrt64/include/c++/16.1.0/iosfwd \
+  C:/msys64/ucrt64/include/c++/16.1.0/iostream \
+  C:/msys64/ucrt64/include/c++/16.1.0/istream \
   C:/msys64/ucrt64/include/c++/16.1.0/limits \
+  C:/msys64/ucrt64/include/c++/16.1.0/map \
   C:/msys64/ucrt64/include/c++/16.1.0/new \
   C:/msys64/ucrt64/include/c++/16.1.0/numeric \
+  C:/msys64/ucrt64/include/c++/16.1.0/ostream \
   C:/msys64/ucrt64/include/c++/16.1.0/pstl/execution_defs.h \
   C:/msys64/ucrt64/include/c++/16.1.0/pstl/glue_numeric_defs.h \
   C:/msys64/ucrt64/include/c++/16.1.0/pstl/pstl_config.h \
   C:/msys64/ucrt64/include/c++/16.1.0/random \
   C:/msys64/ucrt64/include/c++/16.1.0/stdexcept \
   C:/msys64/ucrt64/include/c++/16.1.0/stdlib.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/streambuf \
   C:/msys64/ucrt64/include/c++/16.1.0/string \
   C:/msys64/ucrt64/include/c++/16.1.0/string_view \
   C:/msys64/ucrt64/include/c++/16.1.0/system_error \
@@ -1093,12 +1173,15 @@ CMakeFiles/neural_network.dir/src/loss.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/c++/16.1.0/tuple \
   C:/msys64/ucrt64/include/c++/16.1.0/type_traits \
   C:/msys64/ucrt64/include/c++/16.1.0/typeinfo \
+  C:/msys64/ucrt64/include/c++/16.1.0/utility \
   C:/msys64/ucrt64/include/c++/16.1.0/vector \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/atomic_word.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++allocator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++config.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++locale.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/cpu_defines.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/ctype_base.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/ctype_inline.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/error_constants.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/gthr-default.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/gthr.h \
@@ -1140,6 +1223,7 @@ CMakeFiles/neural_network.dir/src/loss.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/include/time.h \
   C:/msys64/ucrt64/include/vadefs.h \
   C:/msys64/ucrt64/include/wchar.h \
+  C:/msys64/ucrt64/include/wctype.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/emmintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/limits.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/mm_malloc.h \
@@ -1365,7 +1449,16 @@ CMakeFiles/neural_network.dir/src/main.cpp.obj: C:/Users/Admin/Desktop/Artificia
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/xmmintrin.h
 
 CMakeFiles/neural_network.dir/src/matrix.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/matrix.cpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -1409,6 +1502,7 @@ CMakeFiles/neural_network.dir/src/matrix.cpp.obj: C:/Users/Admin/Desktop/Artific
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_allocator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_except.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_throw.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_insert.h \
@@ -1432,8 +1526,12 @@ CMakeFiles/neural_network.dir/src/matrix.cpp.obj: C:/Users/Admin/Desktop/Artific
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_funcs.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_types.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_pair.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_uninitialized.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_vector.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf.tcc \
@@ -1460,6 +1558,7 @@ CMakeFiles/neural_network.dir/src/matrix.cpp.obj: C:/Users/Admin/Desktop/Artific
   C:/msys64/ucrt64/include/c++/16.1.0/debug/assertions.h \
   C:/msys64/ucrt64/include/c++/16.1.0/debug/debug.h \
   C:/msys64/ucrt64/include/c++/16.1.0/exception \
+  C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/alloc_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/atomicity.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/numeric_traits.h \
@@ -1471,6 +1570,7 @@ CMakeFiles/neural_network.dir/src/matrix.cpp.obj: C:/Users/Admin/Desktop/Artific
   C:/msys64/ucrt64/include/c++/16.1.0/iostream \
   C:/msys64/ucrt64/include/c++/16.1.0/istream \
   C:/msys64/ucrt64/include/c++/16.1.0/limits \
+  C:/msys64/ucrt64/include/c++/16.1.0/map \
   C:/msys64/ucrt64/include/c++/16.1.0/new \
   C:/msys64/ucrt64/include/c++/16.1.0/numeric \
   C:/msys64/ucrt64/include/c++/16.1.0/ostream \
@@ -1499,6 +1599,7 @@ CMakeFiles/neural_network.dir/src/matrix.cpp.obj: C:/Users/Admin/Desktop/Artific
   C:/msys64/ucrt64/include/c++/16.1.0/tuple \
   C:/msys64/ucrt64/include/c++/16.1.0/type_traits \
   C:/msys64/ucrt64/include/c++/16.1.0/typeinfo \
+  C:/msys64/ucrt64/include/c++/16.1.0/utility \
   C:/msys64/ucrt64/include/c++/16.1.0/vector \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/atomic_word.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++allocator.h \
@@ -1562,6 +1663,7 @@ CMakeFiles/neural_network.dir/src/matrix.cpp.obj: C:/Users/Admin/Desktop/Artific
 
 CMakeFiles/neural_network.dir/src/network.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/network.cpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
@@ -1569,6 +1671,7 @@ CMakeFiles/neural_network.dir/src/network.cpp.obj: C:/Users/Admin/Desktop/Artifi
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -1773,6 +1876,7 @@ CMakeFiles/neural_network.dir/src/network.cpp.obj: C:/Users/Admin/Desktop/Artifi
 
 CMakeFiles/neural_network.dir/src/optimization.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/optimization.cpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
@@ -1984,7 +2088,16 @@ CMakeFiles/neural_network.dir/src/optimization.cpp.obj: C:/Users/Admin/Desktop/A
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/xmmintrin.h
 
 CMakeFiles/neural_network.dir/src/utils.cpp.obj: C:/Users/Admin/Desktop/Artificial-Neural-Network/src/utils.cpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+  C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
   C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -2028,6 +2141,7 @@ CMakeFiles/neural_network.dir/src/utils.cpp.obj: C:/Users/Admin/Desktop/Artifici
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_allocator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_except.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/new_throw.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.tcc \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_insert.h \
@@ -2051,8 +2165,12 @@ CMakeFiles/neural_network.dir/src/utils.cpp.obj: C:/Users/Admin/Desktop/Artifici
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_funcs.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_types.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_pair.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h \
+  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_uninitialized.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_vector.h \
   C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf.tcc \
@@ -2079,6 +2197,7 @@ CMakeFiles/neural_network.dir/src/utils.cpp.obj: C:/Users/Admin/Desktop/Artifici
   C:/msys64/ucrt64/include/c++/16.1.0/debug/assertions.h \
   C:/msys64/ucrt64/include/c++/16.1.0/debug/debug.h \
   C:/msys64/ucrt64/include/c++/16.1.0/exception \
+  C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/alloc_traits.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/atomicity.h \
   C:/msys64/ucrt64/include/c++/16.1.0/ext/numeric_traits.h \
@@ -2090,6 +2209,7 @@ CMakeFiles/neural_network.dir/src/utils.cpp.obj: C:/Users/Admin/Desktop/Artifici
   C:/msys64/ucrt64/include/c++/16.1.0/iostream \
   C:/msys64/ucrt64/include/c++/16.1.0/istream \
   C:/msys64/ucrt64/include/c++/16.1.0/limits \
+  C:/msys64/ucrt64/include/c++/16.1.0/map \
   C:/msys64/ucrt64/include/c++/16.1.0/new \
   C:/msys64/ucrt64/include/c++/16.1.0/numeric \
   C:/msys64/ucrt64/include/c++/16.1.0/ostream \
@@ -2118,6 +2238,7 @@ CMakeFiles/neural_network.dir/src/utils.cpp.obj: C:/Users/Admin/Desktop/Artifici
   C:/msys64/ucrt64/include/c++/16.1.0/tuple \
   C:/msys64/ucrt64/include/c++/16.1.0/type_traits \
   C:/msys64/ucrt64/include/c++/16.1.0/typeinfo \
+  C:/msys64/ucrt64/include/c++/16.1.0/utility \
   C:/msys64/ucrt64/include/c++/16.1.0/vector \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/atomic_word.h \
   C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++allocator.h \
@@ -2180,15 +2301,41 @@ CMakeFiles/neural_network.dir/src/utils.cpp.obj: C:/Users/Admin/Desktop/Artifici
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/xmmintrin.h
 
 
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_string.tcc:
+
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/utility.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stdexcept_throwfwd.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/char_traits.h:
+
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_ios.h:
+
 C:/msys64/ucrt64/include/c++/16.1.0/bits/memory_resource.h:
 
 C:/Users/Admin/Desktop/Artificial-Neural-Network/src/activations.cpp:
 
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp:
+C:/msys64/ucrt64/include/c++/16.1.0/type_traits:
+
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp:
 
 C:/msys64/ucrt64/include/_mingw_secapi.h:
 
-C:/msys64/ucrt64/include/_mingw.h:
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp:
+
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_classes.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/system_error:
+
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_insert.h:
 
@@ -2196,17 +2343,25 @@ C:/msys64/ucrt64/include/c++/16.1.0/bits/cxxabi_forced.h:
 
 C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp:
 
-C:/msys64/ucrt64/include/c++/16.1.0/bits/functexcept.h:
+C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/mm_malloc.h:
 
-C:/msys64/ucrt64/include/_mingw_mac.h:
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp:
 
-C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stdint.h:
+C:/msys64/ucrt64/include/c++/16.1.0/bits/memoryfwd.h:
 
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_bvector.h:
+C:/msys64/ucrt64/include/c++/16.1.0/bits/ios_base.h:
+
+C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp:
 
 C:/msys64/ucrt64/include/c++/16.1.0/stdlib.h:
 
 C:/Users/Admin/Desktop/Artificial-Neural-Network/include/utils.hpp:
+
+C:/msys64/ucrt64/include/_mingw.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/functexcept.h:
+
+C:/msys64/ucrt64/include/_mingw_mac.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/cxxabi_init_exception.h:
 
@@ -2220,23 +2375,13 @@ C:/msys64/ucrt64/include/c++/16.1.0/bits/new_throw.h:
 
 C:/msys64/ucrt64/include/_timeval.h:
 
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_algobase.h:
-
 C:/msys64/ucrt64/include/c++/16.1.0/backward/binders.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stdexcept_except.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/tr1/legendre_function.tcc:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/specfun.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++allocator.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/hash_bytes.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bit:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stdexcept_throw.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/ctype_inline.h:
 
@@ -2246,21 +2391,9 @@ C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_facets.tcc:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/allocator.h:
 
-C:/msys64/ucrt64/include/c++/16.1.0/bits/utility.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/char_traits.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stdexcept_throwfwd.h:
-
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_ios.h:
-
 C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_ios.tcc:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_string.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_string.tcc:
 
 C:/msys64/ucrt64/include/c++/16.1.0/tr1/modified_bessel_func.tcc:
 
@@ -2304,25 +2437,17 @@ C:/msys64/ucrt64/include/c++/16.1.0/bits/functional_hash.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/invoke.h:
 
-C:/msys64/ucrt64/include/c++/16.1.0/bits/ios_base.h:
-
 C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stddef.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_print.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/istream.tcc:
 
-C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_classes.h:
-
 C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_facets.h:
 
+C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h:
+
 C:/msys64/ucrt64/include/c++/16.1.0/bits/localefwd.h:
-
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp:
-
-C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/mm_malloc.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/memoryfwd.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/move.h:
 
@@ -2348,7 +2473,21 @@ C:/msys64/ucrt64/include/c++/16.1.0/bits/range_access.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/requires_hosted.h:
 
+C:/msys64/ucrt64/include/c++/16.1.0/tr1/legendre_function.tcc:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/specfun.h:
+
 C:/msys64/ucrt64/include/c++/16.1.0/bits/std_abs.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stdexcept_except.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stdexcept_throw.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_algobase.h:
+
+C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stdint.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_bvector.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_construct.h:
 
@@ -2364,11 +2503,23 @@ C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_funcs.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_iterator_base_types.h:
 
+C:/msys64/ucrt64/include/sec_api/stdio_s.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h:
+
 C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h:
 
 C:/msys64/ucrt64/include/corecrt_startup.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_pair.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/uses_allocator_args.h:
+
+C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_uninitialized.h:
 
@@ -2385,10 +2536,6 @@ C:/msys64/ucrt64/include/c++/16.1.0/bits/stringfwd.h:
 C:/msys64/ucrt64/include/c++/16.1.0/bits/uniform_int_dist.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/uses_allocator.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/uses_allocator_args.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/bits/vector.tcc:
 
@@ -2420,6 +2567,8 @@ C:/msys64/ucrt64/include/c++/16.1.0/debug/debug.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/exception:
 
+C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h:
+
 C:/msys64/ucrt64/include/c++/16.1.0/ext/alloc_traits.h:
 
 C:/msys64/ucrt64/include/swprintf.inl:
@@ -2444,6 +2593,8 @@ C:/msys64/ucrt64/include/c++/16.1.0/istream:
 
 C:/msys64/ucrt64/include/c++/16.1.0/limits:
 
+C:/msys64/ucrt64/include/c++/16.1.0/map:
+
 C:/msys64/ucrt64/include/c++/16.1.0/new:
 
 C:/msys64/ucrt64/include/c++/16.1.0/numeric:
@@ -2459,10 +2610,6 @@ C:/msys64/ucrt64/include/c++/16.1.0/pstl/glue_numeric_defs.h:
 C:/msys64/ucrt64/include/c++/16.1.0/pstl/pstl_config.h:
 
 C:/msys64/ucrt64/include/c++/16.1.0/string:
-
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/loss.hpp:
-
-C:/msys64/ucrt64/include/c++/16.1.0/system_error:
 
 C:/msys64/ucrt64/include/c++/16.1.0/tr1/bessel_function.tcc:
 
@@ -2482,11 +2629,9 @@ C:/msys64/ucrt64/include/c++/16.1.0/tr1/riemann_zeta.tcc:
 
 C:/msys64/ucrt64/include/c++/16.1.0/tr1/special_function_util.h:
 
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp:
-
-C:/msys64/ucrt64/include/c++/16.1.0/type_traits:
-
 C:/msys64/ucrt64/include/c++/16.1.0/typeinfo:
+
+C:/msys64/ucrt64/include/c++/16.1.0/utility:
 
 C:/msys64/ucrt64/include/c++/16.1.0/vector:
 
@@ -2546,10 +2691,6 @@ C:/msys64/ucrt64/include/pthread_unistd.h:
 
 C:/msys64/ucrt64/include/sched.h:
 
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h:
-
-C:/msys64/ucrt64/include/sec_api/stdio_s.h:
-
 C:/msys64/ucrt64/include/sec_api/stdlib_s.h:
 
 C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/syslimits.h:
@@ -2606,31 +2747,11 @@ C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++io.h:
 
 C:/Users/Admin/Desktop/Artificial-Neural-Network/src/derivatives.cpp:
 
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp:
-
 C:/Users/Admin/Desktop/Artificial-Neural-Network/src/init.cpp:
-
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/utility:
 
 C:/Users/Admin/Desktop/Artificial-Neural-Network/src/layers.cpp:
 
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h:
-
-C:/msys64/ucrt64/include/c++/16.1.0/map:
-
 C:/Users/Admin/Desktop/Artificial-Neural-Network/src/loss.cpp:
-
-C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp:
 
 C:/Users/Admin/Desktop/Artificial-Neural-Network/src/matrix.cpp:
 

@@ -1,6 +1,7 @@
 #include "optimization.hpp"
 
-pair<map<int, layer_blueprint>,map<int, layer_blueprint>> Optimizers::gradient_descent(vector<vector<double>> X, vector<double> y,vector<tuple<int, int, string>> net_arc,int output_neurons,double learning_rate,int epochs){
+//pair<map<int, layer_blueprint>,map<int, layer_blueprint>> 
+void Optimizers::gradient_descent(vector<vector<double>> X, vector<double> y,vector<tuple<int, int, string>> net_arc,int output_neurons,double learning_rate,int epochs){
     Layers lay;
     Network net;
     auto[A,hidden_layer] = lay.build_hidden_layers(net_arc,X);
@@ -28,5 +29,19 @@ pair<map<int, layer_blueprint>,map<int, layer_blueprint>> Optimizers::gradient_d
             cout << "Epoch: " <<i<< " Loss: " << loss << endl;    
         }
     }
-    return {hidden_layer,output_layer};
+
+    this->trained_hidden_layer = hidden_layer; 
+    this->trained_output_layer = output_layer;
+};
+
+vector<vector<double>> Optimizers::predict(vector<vector<double>> X_test){
+    Network net;
+    //cout<<"predict"<<endl;  
+    for (auto& [layer_idx, data] : this->trained_hidden_layer) {
+        auto [Z,A] = net.forwardPropogation(data.weights,data.bias,X_test);
+        X_test = A;
+    }
+    //output layer 
+    auto [Z,A] = net.forwardPropogation(this->trained_output_layer[0].weights,this->trained_output_layer[0].bias,X_test); 
+    return Z; //return Z cuz our forwardPass use relu we dont want it to be applied on output layers
 };

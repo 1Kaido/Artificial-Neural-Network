@@ -1,7 +1,4 @@
 #include "init.hpp"
-#include "utils.hpp"
-#include <cmath>
-#include <vector>
 
 pair<vector<vector<double>>, vector<double>>init(int input_neurons, int neurons) {
     vector<vector<double>> weights(neurons,vector<double>(input_neurons, 0.0));

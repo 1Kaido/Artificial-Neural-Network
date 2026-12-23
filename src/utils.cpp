@@ -1,4 +1,5 @@
 #include "matrix.hpp"
+#include "loss.hpp"
 #include "utils.hpp"
 MatrixOperation mat;
 

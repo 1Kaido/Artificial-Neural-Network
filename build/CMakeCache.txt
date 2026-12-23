@@ -94,7 +94,7 @@ CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/NeuralNetwork
 CMAKE_LINKER:FILEPATH=C:/msys64/ucrt64/bin/ld.exe
 
 //make program
-CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/Admin/Desktop/NEWFOL~1/ucrt64/bin/mingw32-make.exe
+CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/Admin/Desktop/New folder/ucrt64/bin/mingw32-make.exe
 
 //Flags used by the linker during the creation of modules during
 // all build types.

@@ -2,7 +2,9 @@
 #include <vector>
 #include <random>
 #include <cmath>
-
+#include "loss.hpp"
+#include "optimization.hpp"
+#include "csv_loader.hpp"
 #include <numeric>
 class MatrixOperation;
 extern MatrixOperation mat;

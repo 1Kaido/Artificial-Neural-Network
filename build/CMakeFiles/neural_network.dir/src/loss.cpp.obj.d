@@ -169,4 +169,40 @@ CMakeFiles/neural_network.dir/src/loss.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.1.0/numeric \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h \
  C:/msys64/ucrt64/include/c++/16.1.0/pstl/glue_numeric_defs.h \
- C:/msys64/ucrt64/include/c++/16.1.0/pstl/execution_defs.h
+ C:/msys64/ucrt64/include/c++/16.1.0/pstl/execution_defs.h \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/optimization.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layers.hpp \
+ C:/msys64/ucrt64/include/c++/16.1.0/map \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_tree.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/ext/aligned_buffer.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/node_handle.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_map.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_multimap.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/utility \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_relops.h \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/matrix.hpp \
+ C:/msys64/ucrt64/include/c++/16.1.0/iostream \
+ C:/msys64/ucrt64/include/c++/16.1.0/ostream \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/ios \
+ C:/msys64/ucrt64/include/c++/16.1.0/streambuf \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf.tcc \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_ios.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_facets.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/cwctype \
+ C:/msys64/ucrt64/include/wctype.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/ctype_base.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/streambuf_iterator.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/ctype_inline.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/locale_facets.tcc \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/basic_ios.tcc \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream_print.h \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/ostream.tcc \
+ C:/msys64/ucrt64/include/c++/16.1.0/istream \
+ C:/msys64/ucrt64/include/c++/16.1.0/bits/istream.tcc \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/init.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/network.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/activations.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/derivatives.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/layer_blueprint.hpp \
+ C:/Users/Admin/Desktop/Artificial-Neural-Network/include/csv_loader.hpp

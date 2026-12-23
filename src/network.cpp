@@ -1,6 +1,5 @@
 #include "network.hpp"
-pair <vector<vector<double>>,vector<vector<double>>> Network::forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){
-    
+pair <vector<vector<double>>,vector<vector<double>>> Network::forwardPropogation(vector<vector<double>> W, vector<double> B, vector<vector<double>> X){  
     vector<int> w_shape = mat.shape(W);
     vector<int> x_shape = mat.shape(X);
     vector<vector<double>> weights_transpose = mat.transpose(W);
